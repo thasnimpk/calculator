@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #555;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        background: #222;
+        padding: 20px;
+        border-radius: 12px;   
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        max-width: 300px;
+    }
+
+    #display {
+        width: 100%;
+        height: 60px;
+        font-size: 24px;
+        text-align: right;
+        padding: 4px;
+        border: none;
+        background: #333;
+        color: rgb(255, 255, 255);
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .button-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        height: 60px;
+        font-size: 22px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s ease-in-out;
+        background: #444;
+        color: rgb(255, 255, 255);
+    }
+
+
+    button:hover {
+        background: #666;
+    }
+
+    /* Special button styles */
+    .operator {
+        background: #ff9500;
+        color: rgb(255, 255, 255);
+    }
+
+    .operator:hover {
+        background: #e08900;
+    }
+
+    .equal {
+        background: #00cc66;
+    }
+
+    .equal:hover {
+        background: #00b359;
+    }
+
+    .clear {
+        background: #cc0000;
+    }
+
+    .clear:hover {
+        background: #b30000;
+    }
+</style>
+</head>
+<body>
+    <div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="button-container">
+    <button id="ac" class="clear">AC</button>
+    <button id="pom">+/-</button>
+    <button id="har">%</button>
+    <button id="div" class="operator">/</button>
+    <button id="sev">7</button>
+    <button id="eig">8</button>
+    <button id="nin">9</button>
+    <button id="mul" class="operator">x</button>
+    <button id="fou">4</button>
+    <button id="fiv">5</button>
+    <button id="six">6</button>
+    <button id="min" class="operator">-</button>
+    <button id="one">1</button>
+    <button id="two">2</button>
+    <button id="tre">3</button>
+    <button id="plu" class="operator">+</button>
+    <button id="zer" style="grid-column: span 2;">0</button>
+    <button id="dot">.</button>
+    <button id="equ" class="equal">=</button>
+</div>
+</div>
+    <script>
+
+    let display = document.getElementById("display");
+        let buttons = document.querySelectorAll("button");
+        let expression = "";
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                let value = button.innerText;
+
+                if (value === "AC") {
+                    expression = "";
+                } else if (value === "=") { 
+                    try {
+                        expression = eval(expression.replace("x", "*"));
+                    } catch {
+                        expression = "Error";
+                    }
+                } else if (value === "+/-") {
+                    expression = expression ? String(-parseFloat(expression)) : "";
+                } else {
+                    expression += value;
+                }
+
+                display.value = expression;
+            });
+        });
+       
+    </script>
+</body>
+</html>
